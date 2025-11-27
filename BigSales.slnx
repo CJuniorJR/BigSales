@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="BigSales.Api/BigSales.Api.csproj" />
+    <Project Path="BigSales.Application/BigSales.Application.csproj" />
+    <Project Path="BigSales.Domain/BigSales.Domain.csproj" />
+    <Project Path="BigSales.Infra/BigSales.Infra.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="BigSales.Tests/BigSales.Application.Tests.csproj" />
+  </Folder>
+</Solution>

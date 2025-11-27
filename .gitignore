@@ -1,0 +1,67 @@
+### .NET / Visual Studio ###
+
+# Build
+bin/
+obj/
+[Ll]og/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# IDE Settings
+.vs/
+.idea/
+*.VC.db
+*.VC.opendb
+
+# Test Results
+TestResult*/
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# Auto Generated Files
+Generated/
+_UpgradeReport_Files/
+Backup*/
+
+# Publish Folder
+publish/
+*.Publish.xml
+
+# Logs
+*.log
+*.tlog
+
+# Entity Framework Migrations Build Artifacts
+Migrations/
+
+# Local database files
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# Environment settings
+.env
+appsettings*.Development.json
+
+# Others
+*/wwwroot/dist/
+*/wwwroot/node_modules/
+
+# JetBrains Rider
+.idea/
+*.iml
