@@ -1,4 +1,8 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using BigSales.Domain.Repositories.Interfaces;
+using BigSales.Infra.Persistence;
+using BigSales.Infra.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BigSales.Infra.DependencyInjection;
@@ -9,13 +13,16 @@ public static class ServiceCollectionExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // Exemplo: registrar DbContext, repositórios, fila, etc
+        // Database configuration
+        var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-        // var connectionString = configuration.GetConnectionString("DefaultConnection");
-        // services.AddDbContext<AppDbContext>(options =>
-        //     options.UseSqlServer(connectionString));
+        services.AddDbContext<AppDbContext>(options =>
+        {
+            options.UseNpgsql(connectionString);
+        });
 
-        // services.AddScoped<IOrderRepository, OrderRepository>();
+        //Repository registrations
+        services.AddScoped<IProductRepository, ProductRepository>();
 
         return services;
     }

@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  api:
+    container_name: bigsales-api
+    build:
+      context: ./src
+      dockerfile: BigSales.Api/Dockerfile
+    ports:
+      - "5000:8080"         # http://localhost:5000
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=BigSales;User Id=sa;Password=Your_password123;TrustServerCertificate=True;Encrypt=False;
+    depends_on:
+      - db
+
+  db:
+    container_name: bigsales-sql
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Your_password123
+    volumes:
+      - bigsales_sql_data:/var/opt/mssql
+
+volumes:
+  bigsales_sql_data:
