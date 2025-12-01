@@ -1,4 +1,5 @@
 ﻿using BigSales.Domain.Repositories.Interfaces;
+using BigSales.Infra.Events;
 using BigSales.Infra.Persistence;
 using BigSales.Infra.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,8 @@ public static class ServiceCollectionExtensions
         {
             options.UseNpgsql(connectionString);
         });
+
+        services.AddScoped<IDomainEventDispatcher, MediatRDomainEventDispatcher>();
 
         //Repository registrations
         services.AddScoped<IProductRepository, ProductRepository>();

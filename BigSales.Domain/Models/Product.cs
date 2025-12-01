@@ -1,19 +1,22 @@
-﻿namespace BigSales.Domain.Models;
+﻿using BigSales.Domain.Common;
+using BigSales.Domain.Events;
 
-public class Product
+namespace BigSales.Domain.Models;
+
+public class Product : AuditableEntity<Guid>
 {
-    public Guid Id { get; private set; }
     public string Name { get; private set; } = null!;
     public string Description { get; private set; } = null!;
     public decimal Price { get; private set; }
     public int Stock { get; private set; }
     public bool IsActive { get; private set; }
 
-    public Product(string name, string description, decimal price, int stock)
+    public Product(string name, string description, decimal price, int stock) : base(Guid.NewGuid())
     {
-        Id = Guid.NewGuid();
         Update(name, description, price, stock);
         IsActive = true;
+
+        AddDomainEvent(new ProductCreatedEvent(Id, Name));
     }
 
     public void Update(string name, string description, decimal price, int stock)
@@ -31,6 +34,8 @@ public class Product
         Description = description;
         Price = price;
         Stock = stock;
+
+        SetUpdated();
     }
 
     public void Deactivate() => IsActive = false;
