@@ -1,5 +1,4 @@
-﻿using BigSales.Domain.Common;
-using BigSales.Domain.Models;
+﻿using BigSales.Domain.Models;
 using BigSales.Infra.Events;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
